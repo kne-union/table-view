@@ -44,7 +44,7 @@
 | 优先级 | 来源            | 说明                                                                                                                                             |
 | ------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1      | `column.render` | 自定义函数，**最高优先级**；存在时不再走 `renderType` 内置渲染                                                                                   |
-| 2      | `renderType`    | 声明式类型（`main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等），由 `resolveColumn` 注入对应 `render` 与列宽维度 |
+| 2      | `renderType`    | 声明式类型（`id`、`main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等），由 `resolveColumn` 注入对应 `render` 与列宽维度 |
 | 3      | 原始值          | 无 `render` 且无有效 `renderType` 时，直接展示格式化后的 `value`                                                                                 |
 
 `render` 与 `renderType` 可同时配置：`renderType` 仍负责注入 `width` / `min` / `max` / `ellipsis` 等布局维度，仅单元格内容由 `render` 覆盖。
@@ -71,7 +71,7 @@
 
 ### 列渲染类型系统
 
-通过 `renderType` 属性，可以用声明式的方式定义列的渲染样式，无需手写 `render` 函数。内置 `main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等类型，并支持与 `short` / `small` / `large` 尺寸修饰组合。
+通过 `renderType` 属性，可以用声明式的方式定义列的渲染样式，无需手写 `render` 函数。内置 `id`、`main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等类型，并支持与 `short` / `small` / `large` 尺寸修饰组合。
 
 配合 `format` 属性可实现日期、金额、布尔值等展示格式化；配合 `getValueOf` 可传入 render 所需的复杂数据结构。
 

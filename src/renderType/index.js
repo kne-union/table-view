@@ -1,4 +1,5 @@
 import defaultRender from './default';
+import id from './id';
 import main from './main';
 import amount from './amount';
 import tag from './tag';
@@ -11,6 +12,7 @@ import { globalParams } from '../globalParams';
 
 const renderType = {
   default: defaultRender,
+  id,
   main,
   amount,
   tag,

@@ -58,7 +58,7 @@ npm i --save @kne/table-view
 | 优先级 | 来源            | 说明                                                                                                                                             |
 | ------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1      | `column.render` | 自定义函数，**最高优先级**；存在时不再走 `renderType` 内置渲染                                                                                   |
-| 2      | `renderType`    | 声明式类型（`main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等），由 `resolveColumn` 注入对应 `render` 与列宽维度 |
+| 2      | `renderType`    | 声明式类型（`id`、`main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等），由 `resolveColumn` 注入对应 `render` 与列宽维度 |
 | 3      | 原始值          | 无 `render` 且无有效 `renderType` 时，直接展示格式化后的 `value`                                                                                 |
 
 `render` 与 `renderType` 可同时配置：`renderType` 仍负责注入 `width` / `min` / `max` / `ellipsis` 等布局维度，仅单元格内容由 `render` 覆盖。
@@ -85,7 +85,7 @@ npm i --save @kne/table-view
 
 ### 列渲染类型系统
 
-通过 `renderType` 属性，可以用声明式的方式定义列的渲染样式，无需手写 `render` 函数。内置 `main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等类型，并支持与 `short` / `small` / `large` 尺寸修饰组合。
+通过 `renderType` 属性，可以用声明式的方式定义列的渲染样式，无需手写 `render` 函数。内置 `id`、`main`、`amount`、`tag`、`status`、`tagList`、`list`、`options`、`description` 等类型，并支持与 `short` / `small` / `large` 尺寸修饰组合。
 
 配合 `format` 属性可实现日期、金额、布尔值等展示格式化；配合 `getValueOf` 可传入 render 所需的复杂数据结构。
 
@@ -1024,7 +1024,7 @@ render(<TreeExample />);
 ```
 
 - renderType
-- 列 renderType 配置：main / amount / tag / status / tagList / list / options / description，支持与 short / small / large 尺寸修饰组合
+- 列 renderType 配置：id / main / amount / tag / status / tagList / list / options / description，支持与 short / small / large 尺寸修饰组合
 - _TableView(@kne/current-lib_table-view)[import * as _TableView from "@kne/table-view"],(@kne/current-lib_table-view/dist/index.css),antd(antd)
 
 ```jsx
@@ -1054,6 +1054,9 @@ const dataSource = [
       { name: '李四', phone: '138-0000-0002' }
     ],
     remark: '客户要求春节前完成交付，需协调物流加急处理，并同步更新合同附件。',
+    snowflakeId: '1928374655647382910',
+    orderDate: '2026-12-16',
+    createdAt: '2026-12-16T09:21:00',
     amount: 42500,
     status: '待发货'
   },
@@ -1071,6 +1074,9 @@ const dataSource = [
       { name: '吴九', phone: '138-0000-0007' }
     ],
     remark: '项目处于需求评审阶段，待客户确认最终配置清单后安排发货。',
+    snowflakeId: '4444444444444444444',
+    orderDate: '4444-02-04',
+    createdAt: '4444-02-04T04:44:44',
     amount: 85000,
     status: '处理中'
   },
@@ -1082,12 +1088,18 @@ const dataSource = [
     keywords: ['付款', '拣货', '发货'],
     contacts: [{ name: '郑十', phone: '138-0000-0008' }],
     remark: '已完成付款，仓库正在拣货，预计两个工作日内发出第一批货物。',
+    snowflakeId: '1868234567890123456',
+    orderDate: '2026-03-08',
+    createdAt: '2026-03-08T18:30:05',
     amount: 120000,
     status: '已完成'
   }
 ];
 
 const columns = [
+  { name: 'snowflakeId', title: '雪花 ID', renderType: 'id' },
+  { name: 'orderDate', title: '日期', format: 'date' },
+  { name: 'createdAt', title: '日期时间', format: 'datetime' },
   { name: 'id', title: '编号', renderType: 'small' },
   {
     name: 'customerName',
@@ -1177,6 +1189,9 @@ const BaseExample = () => {
         </p>
         <ul style={{ margin: '8px 0', paddingLeft: 20 }}>
           <li>
+            <code>id</code> — 标识列，默认 193px，单行完整显示 19 位雪花 ID
+          </li>
+          <li>
             <code>main</code> — 主信息列，支持 <code>primary</code> / <code>hover</code> / <code>onClick</code>
           </li>
           <li>
@@ -1202,11 +1217,67 @@ const BaseExample = () => {
           </li>
         </ul>
         <p>
-          可与尺寸修饰词组合：<code>short</code> / <code>small</code> / <code>large</code>（如 <code>tag-short</code>、<code>status-small</code>、<code>main-large</code>）。 通过 <code>getValueOf</code> 传入 render 所需数据结构，通过{' '}
-          <code>format</code> 做日期、金额等展示格式化。
+          可与尺寸修饰词组合：<code>short</code> / <code>small</code> / <code>large</code>（如 <code>tag-short</code>、<code>status-small</code>、<code>main-large</code>）。 通过 <code>getValueOf</code> 传入 render 所需数据结构。日期用 <code>format: &apos;date&apos;</code>，日期时间用 <code>format: &apos;datetime&apos;</code>。
         </p>
       </div>
       <TableView dataSource={dataSource} columns={columns} />
+    </Flex>
+  );
+};
+
+render(<BaseExample />);
+
+```
+
+- id / datetime
+- 雪花 ID 使用 renderType id（默认 193px），日期时间使用 format datetime（默认 172px），单行完整显示
+- _TableView(@kne/current-lib_table-view)[import * as _TableView from "@kne/table-view"],(@kne/current-lib_table-view/dist/index.css),antd(antd)
+
+```jsx
+const { TableView } = _TableView;
+const { Flex } = antd;
+
+const dataSource = [
+  {
+    id: '1928374655647382910',
+    createdAt: '2026-12-16T09:21:00',
+    customerName: '深圳市腾讯计算机系统有限公司',
+    amount: 42500
+  },
+  {
+    id: '4444444444444444444',
+    createdAt: '4444-02-04T04:44:44',
+    customerName: '华为技术有限公司',
+    amount: 85000
+  },
+  {
+    id: '1868234567890123456',
+    createdAt: '2026-03-08T18:30:05',
+    customerName: '阿里巴巴集团控股有限公司',
+    amount: 120000
+  }
+];
+
+const columns = [
+  { name: 'id', title: '雪花 ID', renderType: 'id' },
+  { name: 'createdAt', title: '创建时间', format: 'datetime' },
+  { name: 'customerName', title: '客户名称', renderType: 'main' },
+  {
+    name: 'amount',
+    title: '金额',
+    renderType: 'amount',
+    format: 'number-style:decimal-maximumFractionDigits:0-useGrouping:true-suffix:元'
+  }
+];
+
+const BaseExample = () => {
+  return (
+    <Flex vertical gap={16}>
+      <div style={{ color: '#666', fontSize: 13, lineHeight: 1.8 }}>
+        <code>renderType: &apos;id&apos;</code> 默认列宽 193px，可单行放下 19 位雪花 ID。
+        <code>format: &apos;datetime&apos;</code> 默认列宽 172px，按 <code>YYYY-MM-DD HH:mm:ss</code> 单行完整显示。第二行使用最宽数字，用来核对刚好不换行。
+      </div>
+      <TableView dataSource={dataSource} columns={columns} rowKey="id" />
     </Flex>
   );
 };
@@ -2622,6 +2693,7 @@ const sortedData = useMemo(() => TableView.sortDataSource(dataSource, sort, colu
 
 | 类型          | 说明                                                     | 默认宽度 |
 | ------------- | -------------------------------------------------------- | -------- |
+| `id`          | 标识列，单行完整显示 19 位雪花 ID                        | 193px    |
 | `main`        | 主信息列，支持 `primary` / `hover` / `onClick`，自动省略 | 300px    |
 | `amount`      | 金额列，右对齐，自动省略                                 | 140px    |
 | `options`     | 操作列，铺满单元格，配合 `@kne/button-group`             | 180px    |
@@ -2653,7 +2725,7 @@ const sortedData = useMemo(() => TableView.sortDataSource(dataSource, sort, colu
 | message  | string    | 删除确认文案               |
 | hidden   | boolean   | 是否隐藏                   |
 
-完整示例见文档 `renderType`。
+完整示例见文档 `renderType`、`id / datetime`。
 
 ### format
 
@@ -2683,7 +2755,7 @@ const sortedData = useMemo(() => TableView.sortDataSource(dataSource, sort, colu
 | roundingMode          | string  | `'halfExpand'` | 舍入模式       |
 | suffix                | string  | `''`           | 后缀           |
 
-也可传入函数：`format: (value, { dataSource, column, context }) => string`。
+也可传入函数：`format: (value, { dataSource, column, context }) => string`。`datetime` 默认列宽 172px，见文档 `id / datetime`。
 
 ### preset / globalParams
 
