@@ -79,8 +79,27 @@
     },
     {
       "title": "renderType",
-      "description": "列 renderType 配置：main / amount / tag / status / tagList / list / options / description，支持与 short / small / large 尺寸修饰组合",
+      "description": "列 renderType 配置：id / main / amount / tag / status / tagList / list / options / description，支持与 short / small / large 尺寸修饰组合",
       "code": "./render-type.js",
+      "scope": [
+        {
+          "name": "_TableView",
+          "packageName": "@kne/current-lib_table-view",
+          "importStatement": "import * as _TableView from \"@kne/table-view\""
+        },
+        {
+          "packageName": "@kne/current-lib_table-view/dist/index.css"
+        },
+        {
+          "name": "antd",
+          "packageName": "antd"
+        }
+      ]
+    },
+    {
+      "title": "id / datetime",
+      "description": "雪花 ID 使用 renderType id（默认 193px），日期时间使用 format datetime（默认 172px），单行完整显示",
+      "code": "./column-width.js",
       "scope": [
         {
           "name": "_TableView",

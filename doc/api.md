@@ -269,6 +269,7 @@ const sortedData = useMemo(() => TableView.sortDataSource(dataSource, sort, colu
 
 | 类型          | 说明                                                     | 默认宽度 |
 | ------------- | -------------------------------------------------------- | -------- |
+| `id`          | 标识列，单行完整显示 19 位雪花 ID                        | 193px    |
 | `main`        | 主信息列，支持 `primary` / `hover` / `onClick`，自动省略 | 300px    |
 | `amount`      | 金额列，右对齐，自动省略                                 | 140px    |
 | `options`     | 操作列，铺满单元格，配合 `@kne/button-group`             | 180px    |
@@ -300,7 +301,7 @@ const sortedData = useMemo(() => TableView.sortDataSource(dataSource, sort, colu
 | message  | string    | 删除确认文案               |
 | hidden   | boolean   | 是否隐藏                   |
 
-完整示例见文档 `renderType`。
+完整示例见文档 `renderType`、`id / datetime`。
 
 ### format
 
@@ -330,7 +331,7 @@ const sortedData = useMemo(() => TableView.sortDataSource(dataSource, sort, colu
 | roundingMode          | string  | `'halfExpand'` | 舍入模式       |
 | suffix                | string  | `''`           | 后缀           |
 
-也可传入函数：`format: (value, { dataSource, column, context }) => string`。
+也可传入函数：`format: (value, { dataSource, column, context }) => string`。`datetime` 默认列宽 172px，见文档 `id / datetime`。
 
 ### preset / globalParams
 

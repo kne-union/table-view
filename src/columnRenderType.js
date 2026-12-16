@@ -4,6 +4,11 @@ import './renderType';
 export const SIZE_NAMES = ['short', 'small', 'large'];
 
 const typeSize = {
+  id: {
+    width: 193,
+    min: 193,
+    max: 400
+  },
   main: {
     width: 300,
     min: 160,
@@ -73,7 +78,7 @@ const SIZE_CONFIG = {
   }
 };
 
-/** format 类型默认列宽：保证日期/时间类内容单行不换行 */
+/** format 类型默认列宽：14px、左右 padding 8px + margin 4px 下单行完整显示 */
 const FORMAT_SIZE_CONFIG = {
   date: {
     width: 160,
@@ -81,8 +86,8 @@ const FORMAT_SIZE_CONFIG = {
     max: 400
   },
   datetime: {
-    width: 200,
-    min: 180,
+    width: 172,
+    min: 172,
     max: 400
   },
   dateRange: {

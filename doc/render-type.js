@@ -24,6 +24,9 @@ const dataSource = [
       { name: '李四', phone: '138-0000-0002' }
     ],
     remark: '客户要求春节前完成交付，需协调物流加急处理，并同步更新合同附件。',
+    snowflakeId: '1928374655647382910',
+    orderDate: '2026-12-16',
+    createdAt: '2026-12-16T09:21:00',
     amount: 42500,
     status: '待发货'
   },
@@ -41,6 +44,9 @@ const dataSource = [
       { name: '吴九', phone: '138-0000-0007' }
     ],
     remark: '项目处于需求评审阶段，待客户确认最终配置清单后安排发货。',
+    snowflakeId: '4444444444444444444',
+    orderDate: '4444-02-04',
+    createdAt: '4444-02-04T04:44:44',
     amount: 85000,
     status: '处理中'
   },
@@ -52,12 +58,18 @@ const dataSource = [
     keywords: ['付款', '拣货', '发货'],
     contacts: [{ name: '郑十', phone: '138-0000-0008' }],
     remark: '已完成付款，仓库正在拣货，预计两个工作日内发出第一批货物。',
+    snowflakeId: '1868234567890123456',
+    orderDate: '2026-03-08',
+    createdAt: '2026-03-08T18:30:05',
     amount: 120000,
     status: '已完成'
   }
 ];
 
 const columns = [
+  { name: 'snowflakeId', title: '雪花 ID', renderType: 'id' },
+  { name: 'orderDate', title: '日期', format: 'date' },
+  { name: 'createdAt', title: '日期时间', format: 'datetime' },
   { name: 'id', title: '编号', renderType: 'small' },
   {
     name: 'customerName',
@@ -147,6 +159,9 @@ const BaseExample = () => {
         </p>
         <ul style={{ margin: '8px 0', paddingLeft: 20 }}>
           <li>
+            <code>id</code> — 标识列，默认 193px，单行完整显示 19 位雪花 ID
+          </li>
+          <li>
             <code>main</code> — 主信息列，支持 <code>primary</code> / <code>hover</code> / <code>onClick</code>
           </li>
           <li>
@@ -172,8 +187,7 @@ const BaseExample = () => {
           </li>
         </ul>
         <p>
-          可与尺寸修饰词组合：<code>short</code> / <code>small</code> / <code>large</code>（如 <code>tag-short</code>、<code>status-small</code>、<code>main-large</code>）。 通过 <code>getValueOf</code> 传入 render 所需数据结构，通过{' '}
-          <code>format</code> 做日期、金额等展示格式化。
+          可与尺寸修饰词组合：<code>short</code> / <code>small</code> / <code>large</code>（如 <code>tag-short</code>、<code>status-small</code>、<code>main-large</code>）。 通过 <code>getValueOf</code> 传入 render 所需数据结构。日期用 <code>format: &apos;date&apos;</code>，日期时间用 <code>format: &apos;datetime&apos;</code>。
         </p>
       </div>
       <TableView dataSource={dataSource} columns={columns} />
