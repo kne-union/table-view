@@ -104,10 +104,6 @@
       color: var(--primary-color);
     }
 
-    &.is-disabled {
-      cursor: not-allowed;
-    }
-
     &:hover:not(.is-selected-all):not(.is-selected):not(.is-disabled) > :global(.ant-table-cell) {
       background: var(--bg-color-grey-1);
     }
