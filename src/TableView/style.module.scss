@@ -107,11 +107,6 @@
   }
 }
 
-.body.is-disabled {
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
 .body:hover:not(.is-selected-all):not(.is-selected):not(.is-disabled) > .col {
   background: var(--bg-color-grey-1);
 }
@@ -309,11 +304,6 @@
     color: var(--primary-color);
     background: var(--primary-color-1) !important;
     border-color: var(--primary-color-2, var(--primary-color)) !important;
-  }
-
-  &.is-disabled {
-    cursor: not-allowed;
-    pointer-events: none;
   }
 
   // 触屏点按后 :hover 会残留，只在支持悬停的设备上生效
